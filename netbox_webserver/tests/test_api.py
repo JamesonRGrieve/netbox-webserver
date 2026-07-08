@@ -3,6 +3,8 @@
 
 WebServer requires exactly one host (device XOR VM), so each create row supplies a device pk. The
 VirtualHost / PHPFPMPool rows FK a server (not 1:1), so they may share a server."""
+import unittest
+
 from utilities.testing import APIViewTestCases, create_test_device
 from netbox_webserver.choices import WebServerEngineChoices
 from netbox_webserver.models import PHPFPMPool, VirtualHost, WebServer
@@ -15,7 +17,16 @@ class _CRUD(
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
-    pass
+    # Plugin API views register under the `plugins-api:<app_label>-api` namespace;
+    # without this override the test base reverses `<app_label>-api:…` (no
+    # `plugins-api` prefix) → NoReverseMatch. See utilities/testing/api.py.
+    view_namespace = "plugins-api:netbox_webserver"
+
+    @classmethod
+    def setUpClass(cls):
+        if cls is _CRUD:
+            raise unittest.SkipTest("abstract API test base")
+        super().setUpClass()
 
 
 def _server(name, engine=WebServerEngineChoices.APACHE, version="2.4"):
