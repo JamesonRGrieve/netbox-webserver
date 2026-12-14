@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from netbox.views import generic
 from . import filtersets, forms, models, tables
+from .detail import GenericDetailView
 
 
-class WebServerView(generic.ObjectView):
+class WebServerView(GenericDetailView):
     queryset = models.WebServer.objects.all()
 
 
@@ -28,7 +29,7 @@ class WebServerBulkDeleteView(generic.BulkDeleteView):
     table = tables.WebServerTable
 
 
-class VirtualHostView(generic.ObjectView):
+class VirtualHostView(GenericDetailView):
     queryset = models.VirtualHost.objects.all()
 
 
@@ -53,7 +54,7 @@ class VirtualHostBulkDeleteView(generic.BulkDeleteView):
     table = tables.VirtualHostTable
 
 
-class PHPFPMPoolView(generic.ObjectView):
+class PHPFPMPoolView(GenericDetailView):
     queryset = models.PHPFPMPool.objects.all()
 
 

@@ -28,6 +28,10 @@ Repository = "https://github.com/JamesonRGrieve/netbox-webserver"
 [tool.setuptools.packages.find]
 include = ["netbox_webserver*"]
 
+[tool.setuptools.package-data]
+# Templates must ship in the wheel: prod installs a non-editable wheel from git.
+netbox_webserver = ["templates/**/*.html"]
+
 [tool.black]
 line-length = 100
 
