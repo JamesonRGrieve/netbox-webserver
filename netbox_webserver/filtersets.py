@@ -16,7 +16,9 @@ class _ServerFilterMixin(NetBoxModelFilterSet):
         field_name="server", queryset=WebServer.objects.all(), label="Web server (ID)"
     )
     server = django_filters.ModelMultipleChoiceFilter(
-        field_name="server__name", to_field_name="name", queryset=WebServer.objects.all(),
+        field_name="server__name",
+        to_field_name="name",
+        queryset=WebServer.objects.all(),
         label="Web server (name)",
     )
 
@@ -40,8 +42,10 @@ class WebServerFilterSet(NetBoxModelFilterSet):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(name__icontains=value) | Q(version__icontains=value)
-            | Q(server_admin__icontains=value) | Q(default_docroot__icontains=value)
+            Q(name__icontains=value)
+            | Q(version__icontains=value)
+            | Q(server_admin__icontains=value)
+            | Q(default_docroot__icontains=value)
         )
 
 
@@ -50,13 +54,14 @@ class VirtualHostFilterSet(_ServerFilterMixin):
 
     class Meta:
         model = VirtualHost
-        fields = ["id", "server_name", "docroot", "port", "cert_ref", "proxy_pass",
-                  "trusted_proxies", "enable_hsts"]
+        fields = ["id", "server_name", "docroot", "port", "cert_ref", "proxy_pass", "trusted_proxies", "enable_hsts"]
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(server_name__icontains=value) | Q(docroot__icontains=value)
-            | Q(proxy_pass__icontains=value) | Q(server__name__icontains=value)
+            Q(server_name__icontains=value)
+            | Q(docroot__icontains=value)
+            | Q(proxy_pass__icontains=value)
+            | Q(server__name__icontains=value)
         )
 
 
@@ -65,8 +70,7 @@ class PHPFPMPoolFilterSet(_ServerFilterMixin):
 
     class Meta:
         model = PHPFPMPool
-        fields = ["id", "name", "max_children", "start_servers", "min_spare", "max_spare",
-                  "memory_limit", "profile"]
+        fields = ["id", "name", "max_children", "start_servers", "min_spare", "max_spare", "memory_limit", "profile"]
 
     def search(self, queryset, name, value):
         return queryset.filter(

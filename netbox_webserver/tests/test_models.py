@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Model tests against a real DB (no mocks): creation, str, clean() host-XOR rule, constraints,
 cascades, and the ArrayField defaults."""
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
@@ -12,7 +13,10 @@ from netbox_webserver.models import PHPFPMPool, VirtualHost, WebServer
 
 def make_server(name, engine=WebServerEngineChoices.APACHE, version="2.4"):
     return WebServer.objects.create(
-        name=name, engine=engine, version=version, device=create_test_device(f"host-{name}"),
+        name=name,
+        engine=engine,
+        version=version,
+        device=create_test_device(f"host-{name}"),
     )
 
 
@@ -38,7 +42,9 @@ class WebServerModelTest(TestCase):
         make_server("dup")
         with self.assertRaises(IntegrityError), transaction.atomic():
             WebServer.objects.create(
-                name="dup", engine=WebServerEngineChoices.NGINX, device=create_test_device("host-dup2"),
+                name="dup",
+                engine=WebServerEngineChoices.NGINX,
+                device=create_test_device("host-dup2"),
             )
 
     def test_clean_requires_exactly_one_host_none(self):
@@ -48,15 +54,18 @@ class WebServerModelTest(TestCase):
 
     def test_clean_rejects_both_hosts(self):
         s = WebServer(
-            name="bothhost", engine=WebServerEngineChoices.APACHE,
-            device=create_test_device("host-both"), virtual_machine=create_test_virtualmachine("vm-both"),
+            name="bothhost",
+            engine=WebServerEngineChoices.APACHE,
+            device=create_test_device("host-both"),
+            virtual_machine=create_test_virtualmachine("vm-both"),
         )
         with self.assertRaises(ValidationError):
             s.clean()
 
     def test_clean_accepts_vm_only(self):
         s = WebServer(
-            name="vmonly", engine=WebServerEngineChoices.NGINX,
+            name="vmonly",
+            engine=WebServerEngineChoices.NGINX,
             virtual_machine=create_test_virtualmachine("vm-only"),
         )
         s.clean()  # no raise
@@ -81,9 +90,15 @@ class VirtualHostModelTest(TestCase):
 
     def test_hardening_fields_persist(self):
         v = VirtualHost.objects.create(
-            server=self.server, server_name="wp.example.com", docroot="/var/www/html", port=443,
-            ssl_mode=SSLModeChoices.TERMINATE, cert_ref="pki/wp.example.com",
-            trusted_proxies="10.0.0.1/32", enable_hsts=True, aliases=["www.wp.example.com"],
+            server=self.server,
+            server_name="wp.example.com",
+            docroot="/var/www/html",
+            port=443,
+            ssl_mode=SSLModeChoices.TERMINATE,
+            cert_ref="pki/wp.example.com",
+            trusted_proxies="10.0.0.1/32",
+            enable_hsts=True,
+            aliases=["www.wp.example.com"],
         )
         v.refresh_from_db()
         self.assertEqual(v.cert_ref, "pki/wp.example.com")  # a path, not key material

@@ -16,9 +16,23 @@ class WebServerSerializer(NetBoxModelSerializer):
     class Meta:
         model = WebServer
         fields = [
-            "id", "url", "display", "name", "engine", "version", "mpm", "server_admin",
-            "default_docroot", "listen_ports", "device", "virtual_machine", "service_instance",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "name",
+            "engine",
+            "version",
+            "mpm",
+            "server_admin",
+            "default_docroot",
+            "listen_ports",
+            "device",
+            "virtual_machine",
+            "service_instance",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "name", "engine", "version"]
 
@@ -30,9 +44,24 @@ class VirtualHostSerializer(NetBoxModelSerializer):
     class Meta:
         model = VirtualHost
         fields = [
-            "id", "url", "display", "server", "server_name", "aliases", "docroot", "port",
-            "ssl_mode", "cert_ref", "proxy_pass", "trusted_proxies", "enable_hsts",
-            "custom_directives", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "server",
+            "server_name",
+            "aliases",
+            "docroot",
+            "port",
+            "ssl_mode",
+            "cert_ref",
+            "proxy_pass",
+            "trusted_proxies",
+            "enable_hsts",
+            "custom_directives",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "server", "server_name", "port"]
 
@@ -44,8 +73,21 @@ class PHPFPMPoolSerializer(NetBoxModelSerializer):
     class Meta:
         model = PHPFPMPool
         fields = [
-            "id", "url", "display", "server", "name", "pm", "max_children", "start_servers",
-            "min_spare", "max_spare", "memory_limit", "profile",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "server",
+            "name",
+            "pm",
+            "max_children",
+            "start_servers",
+            "min_spare",
+            "max_spare",
+            "memory_limit",
+            "profile",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "server", "name", "pm"]

@@ -21,8 +21,19 @@ class WebServerForm(NetBoxModelForm):
 
     class Meta:
         model = WebServer
-        fields = ["name", "engine", "version", "mpm", "server_admin", "default_docroot",
-                  "listen_ports", "device", "virtual_machine", "service_instance", "tags"]
+        fields = [
+            "name",
+            "engine",
+            "version",
+            "mpm",
+            "server_admin",
+            "default_docroot",
+            "listen_ports",
+            "device",
+            "virtual_machine",
+            "service_instance",
+            "tags",
+        ]
 
 
 class VirtualHostForm(NetBoxModelForm):
@@ -36,8 +47,20 @@ class VirtualHostForm(NetBoxModelForm):
 
     class Meta:
         model = VirtualHost
-        fields = ["server", "server_name", "aliases", "docroot", "port", "ssl_mode", "cert_ref",
-                  "proxy_pass", "trusted_proxies", "enable_hsts", "custom_directives", "tags"]
+        fields = [
+            "server",
+            "server_name",
+            "aliases",
+            "docroot",
+            "port",
+            "ssl_mode",
+            "cert_ref",
+            "proxy_pass",
+            "trusted_proxies",
+            "enable_hsts",
+            "custom_directives",
+            "tags",
+        ]
 
 
 class PHPFPMPoolForm(NetBoxModelForm):
@@ -50,8 +73,18 @@ class PHPFPMPoolForm(NetBoxModelForm):
 
     class Meta:
         model = PHPFPMPool
-        fields = ["server", "name", "pm", "max_children", "start_servers", "min_spare",
-                  "max_spare", "memory_limit", "profile", "tags"]
+        fields = [
+            "server",
+            "name",
+            "pm",
+            "max_children",
+            "start_servers",
+            "min_spare",
+            "max_spare",
+            "memory_limit",
+            "profile",
+            "tags",
+        ]
 
 
 class WebServerFilterForm(NetBoxModelFilterSetForm):
@@ -59,7 +92,9 @@ class WebServerFilterForm(NetBoxModelFilterSetForm):
     engine = forms.MultipleChoiceField(choices=WebServerEngineChoices, required=False)
     mpm = forms.MultipleChoiceField(choices=MPMChoices, required=False)
     device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    virtual_machine_id = DynamicModelMultipleChoiceField(queryset=VirtualMachine.objects.all(), required=False, label="VM")
+    virtual_machine_id = DynamicModelMultipleChoiceField(
+        queryset=VirtualMachine.objects.all(), required=False, label="VM"
+    )
     tag = TagFilterField(WebServer)
 
 

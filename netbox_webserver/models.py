@@ -17,6 +17,7 @@ They are modeled natively here (on ``VirtualHost`` / ``PHPFPMPool``) so a future
 ``WordPressSite`` → ``VirtualHost`` / ``PHPFPMPool`` and read them from this layer. This plugin does
 NOT modify netbox-wordpress.
 """
+
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -40,20 +41,31 @@ class WebServer(NetBoxModel):
     engine = models.CharField(max_length=16, choices=WebServerEngineChoices)
     version = models.CharField(max_length=32, blank=True, help_text="Engine version target (e.g. 2.4, 1.26).")
     device = models.ForeignKey(
-        "dcim.Device", on_delete=models.CASCADE, null=True, blank=True,
+        "dcim.Device",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
         related_name="web_servers",
     )
     virtual_machine = models.ForeignKey(
-        "virtualization.VirtualMachine", on_delete=models.CASCADE, null=True, blank=True,
+        "virtualization.VirtualMachine",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
         related_name="web_servers",
     )
     service_instance = models.ForeignKey(
-        "netbox_services.ServiceInstance", on_delete=models.SET_NULL, null=True, blank=True,
+        "netbox_services.ServiceInstance",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="web_servers",
         help_text="The netbox-services instance this server was deployed as (composition link).",
     )
     mpm = models.CharField(
-        max_length=16, choices=MPMChoices, default=MPMChoices.EVENT,
+        max_length=16,
+        choices=MPMChoices,
+        default=MPMChoices.EVENT,
         help_text="Apache Multi-Processing Module (ignored for nginx).",
     )
     server_admin = models.EmailField(blank=True, help_text="Apache ServerAdmin contact address.")
@@ -61,7 +73,8 @@ class WebServer(NetBoxModel):
         max_length=255, default="/var/www/html", help_text="Fallback DocumentRoot for the default vhost."
     )
     listen_ports = ArrayField(
-        models.PositiveIntegerField(), default=default_listen_ports,
+        models.PositiveIntegerField(),
+        default=default_listen_ports,
         help_text="Global TCP listen ports (e.g. [80, 443]).",
     )
 
@@ -102,14 +115,14 @@ class VirtualHost(NetBoxModel):
     server = models.ForeignKey(WebServer, on_delete=models.CASCADE, related_name="vhosts")
     server_name = models.CharField(max_length=255, help_text="Primary ServerName / server_name.")
     aliases = ArrayField(
-        models.CharField(max_length=255), default=list, blank=True,
+        models.CharField(max_length=255),
+        default=list,
+        blank=True,
         help_text="ServerAlias / additional server_name entries.",
     )
     docroot = models.CharField(max_length=255, help_text="DocumentRoot / root for this vhost.")
     port = models.PositiveIntegerField(default=80, help_text="Listen port for this vhost.")
-    ssl_mode = models.CharField(
-        max_length=16, choices=SSLModeChoices, default=SSLModeChoices.TERMINATE
-    )
+    ssl_mode = models.CharField(max_length=16, choices=SSLModeChoices, default=SSLModeChoices.TERMINATE)
     cert_ref = models.CharField(
         max_length=255, blank=True, help_text="OpenBao / PKI path for the TLS cert+key — NEVER the key."
     )
@@ -117,7 +130,8 @@ class VirtualHost(NetBoxModel):
         max_length=255, blank=True, help_text="Reverse-proxy backend URL (ProxyPass / proxy_pass)."
     )
     trusted_proxies = models.CharField(
-        max_length=255, blank=True,
+        max_length=255,
+        blank=True,
         help_text="Comma-separated mod_remoteip trusted proxy IPs/CIDRs (e.g. the HAProxy IP).",
     )
     enable_hsts = models.BooleanField(
@@ -176,9 +190,7 @@ class PHPFPMPool(NetBoxModel):
         ordering = ["server", "name"]
         verbose_name = "PHP-FPM Pool"
         constraints = [
-            models.UniqueConstraint(
-                fields=["server", "name"], name="netbox_webserver_phpfpmpool_unique_server_name"
-            ),
+            models.UniqueConstraint(fields=["server", "name"], name="netbox_webserver_phpfpmpool_unique_server_name"),
         ]
 
     def __str__(self):

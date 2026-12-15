@@ -17,6 +17,7 @@ server is (optionally) a :class:`netbox_services.ServiceInstance`; ``WebServer``
 ``VirtualHost.cert_ref`` is an OpenBao / PKI **path reference** (the ``netbox-services``
 ``credential_ref`` convention) — the key material stays in OpenBao.
 """
+
 from netbox.plugins import PluginConfig
 
 __version__ = "0.0.1"

@@ -3,6 +3,7 @@
 
 WebServer requires exactly one host (device XOR VM), so each create row supplies a device pk. The
 VirtualHost / PHPFPMPool rows FK a server (not 1:1), so they may share a server."""
+
 import unittest
 
 from utilities.testing import APIViewTestCases, create_test_device
@@ -30,9 +31,7 @@ class _CRUD(
 
 
 def _server(name, engine=WebServerEngineChoices.APACHE, version="2.4"):
-    return WebServer.objects.create(
-        name=name, engine=engine, version=version, device=create_test_device(f"h-{name}")
-    )
+    return WebServer.objects.create(name=name, engine=engine, version=version, device=create_test_device(f"h-{name}"))
 
 
 class WebServerAPITest(_CRUD):
@@ -60,15 +59,36 @@ class VirtualHostAPITest(_CRUD):
     @classmethod
     def setUpTestData(cls):
         srv = _server("vh-host")
-        VirtualHost.objects.bulk_create([
-            VirtualHost(server=srv, server_name="a.com", docroot="/a", port=80),
-            VirtualHost(server=srv, server_name="b.com", docroot="/b", port=80),
-            VirtualHost(server=srv, server_name="c.com", docroot="/c", port=80),
-        ])
+        VirtualHost.objects.bulk_create(
+            [
+                VirtualHost(server=srv, server_name="a.com", docroot="/a", port=80),
+                VirtualHost(server=srv, server_name="b.com", docroot="/b", port=80),
+                VirtualHost(server=srv, server_name="c.com", docroot="/c", port=80),
+            ]
+        )
         cls.create_data = [
-            {"server": srv.pk, "server_name": "k1.com", "docroot": "/k1", "port": 443, "ssl_mode": "terminate", "cert_ref": "pki/k1"},
-            {"server": srv.pk, "server_name": "k2.com", "docroot": "/k2", "trusted_proxies": "10.0.0.1", "enable_hsts": True},
-            {"server": srv.pk, "server_name": "k3.com", "docroot": "/k3", "aliases": ["www.k3.com"], "proxy_pass": "http://127.0.0.1:8080"},
+            {
+                "server": srv.pk,
+                "server_name": "k1.com",
+                "docroot": "/k1",
+                "port": 443,
+                "ssl_mode": "terminate",
+                "cert_ref": "pki/k1",
+            },
+            {
+                "server": srv.pk,
+                "server_name": "k2.com",
+                "docroot": "/k2",
+                "trusted_proxies": "10.0.0.1",
+                "enable_hsts": True,
+            },
+            {
+                "server": srv.pk,
+                "server_name": "k3.com",
+                "docroot": "/k3",
+                "aliases": ["www.k3.com"],
+                "proxy_pass": "http://127.0.0.1:8080",
+            },
         ]
 
 
@@ -80,13 +100,23 @@ class PHPFPMPoolAPITest(_CRUD):
     @classmethod
     def setUpTestData(cls):
         srv = _server("fpm-host")
-        PHPFPMPool.objects.bulk_create([
-            PHPFPMPool(server=srv, name="p1"),
-            PHPFPMPool(server=srv, name="p2", pm="static"),
-            PHPFPMPool(server=srv, name="p3", pm="ondemand"),
-        ])
+        PHPFPMPool.objects.bulk_create(
+            [
+                PHPFPMPool(server=srv, name="p1"),
+                PHPFPMPool(server=srv, name="p2", pm="static"),
+                PHPFPMPool(server=srv, name="p3", pm="ondemand"),
+            ]
+        )
         cls.create_data = [
-            {"server": srv.pk, "name": "k1", "pm": "dynamic", "max_children": 32, "start_servers": 4, "min_spare": 2, "max_spare": 8},
+            {
+                "server": srv.pk,
+                "name": "k1",
+                "pm": "dynamic",
+                "max_children": 32,
+                "start_servers": 4,
+                "min_spare": 2,
+                "max_spare": 8,
+            },
             {"server": srv.pk, "name": "k2", "pm": "static", "max_children": 8, "memory_limit": "128M"},
             {"server": srv.pk, "name": "k3", "pm": "ondemand", "profile": "low"},
         ]

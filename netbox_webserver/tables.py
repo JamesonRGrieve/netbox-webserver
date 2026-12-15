@@ -15,8 +15,23 @@ class WebServerTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = WebServer
-        fields = ("pk", "id", "name", "engine", "version", "mpm", "server_admin", "default_docroot",
-                  "listen_ports", "device", "virtual_machine", "service_instance", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "name",
+            "engine",
+            "version",
+            "mpm",
+            "server_admin",
+            "default_docroot",
+            "listen_ports",
+            "device",
+            "virtual_machine",
+            "service_instance",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("name", "engine", "version", "mpm", "device", "virtual_machine")
 
 
@@ -29,9 +44,24 @@ class VirtualHostTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = VirtualHost
-        fields = ("pk", "id", "server", "server_name", "aliases", "docroot", "port", "ssl_mode",
-                  "cert_ref", "proxy_pass", "trusted_proxies", "enable_hsts", "custom_directives",
-                  "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "server_name",
+            "aliases",
+            "docroot",
+            "port",
+            "ssl_mode",
+            "cert_ref",
+            "proxy_pass",
+            "trusted_proxies",
+            "enable_hsts",
+            "custom_directives",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("server", "server_name", "port", "ssl_mode", "enable_hsts")
 
 
@@ -43,6 +73,20 @@ class PHPFPMPoolTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PHPFPMPool
-        fields = ("pk", "id", "server", "name", "pm", "max_children", "start_servers", "min_spare",
-                  "max_spare", "memory_limit", "profile", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "name",
+            "pm",
+            "max_children",
+            "start_servers",
+            "min_spare",
+            "max_spare",
+            "memory_limit",
+            "profile",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("server", "name", "pm", "max_children", "memory_limit", "profile")
